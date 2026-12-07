@@ -33,223 +33,182 @@ Publish the website in the LocalHost.
 ## PROGRAM :
 ```
 
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>CAMU Student Timetable</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet">
+    <title>Saveetha Carlton Maximus A Slot Timetable</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f1f5f9;
+            margin: 0;
             font-family: Arial, sans-serif;
+            background: #f1f4fa;
         }
 
-        .heading {
-            background: #0d6efd;
+        /* College Image */
+        .banner img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            display: block;
+            background: white;
+        }
+
+        /* Header */
+        header {
+            background: #be111d;
             color: white;
-            padding: 25px;
             text-align: center;
-            border-radius: 10px;
+            padding: 20px;
         }
 
-        .table th {
-            background: #212529;
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: #c81022;
+            text-align: center;
+            margin: 25px;
+        }
+
+        /* Timetable Container */
+        .container {
+            width: 95%;
+            margin: 20px auto;
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            background: white;
+        }
+
+        th {
+            background: #b51010;
             color: white;
-            text-align: center;
-            vertical-align: middle;
-            padding: 15px;
+            padding: 16px;
         }
 
-        .table td {
-            text-align: center;
-            vertical-align: middle;
-            padding: 15px;
-            min-width: 130px;
+        td {
+            padding: 16px;
+            border: 1px solid #ddd;
         }
 
-        .day {
+        tr:nth-child(even) {
+            background: #eaf1ff;
+        }
+
+        tr:hover {
+            background: #d5e4ff;
+        }
+
+        .break {
+            background: #aa4848;
+            color: white;
             font-weight: bold;
-            background: #e2e8f0 !important;
         }
 
-        .crypto {
-            background: #cfe2ff !important;
-            color: #084298;
-        }
-
-        .web {
-            background: #d1e7dd !important;
-            color: #0f5132;
-        }
-
-        .cprogram {
-            background: #fff3cd !important;
-            color: #664d03;
-        }
-
-        .reasoning {
-            background: #f8d7da !important;
-            color: #842029;
-        }
-
-        .lunch {
-            background: #e9ecef !important;
-            font-weight: bold;
-        }
-
-        footer {
-            background: #212529;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 30px;
-        }
     </style>
 </head>
 
 <body>
 
-<div class="container my-5">
-
-    <div class="heading mb-4">
-        <h2>CAMU STUDENT PORTAL</h2>
-        <h5>2026 - 2027 | ODD SEMESTER</h5>
-        <p class="mb-0">Weekly Class Timetable</p>
+    <!-- COLLEGE IMAGE -->
+    <div class="banner">
+        <img src="{% static 'myapp/Saveetha.jpeg' %}"
+             alt="Saveetha Engineering College">
     </div>
 
-    <div class="card shadow">
+    <!-- HEADER -->
+    <header>
+        <h1>STUDENT SLOT TIMETABLE</h1>
+        <p>Saveetha Engineering College</p>
+    </header>
 
-        <div class="card-body">
+    <!-- TIMETABLE -->
+    <div class="container">
 
-            <h4 class="text-center mb-4">
-                December 6 - 12, 2026
-            </h4>
+        <h2>Weekly Class Timetable</h2>
 
-            <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>Slot 1</th>
+                <th>Slot 2</th>
+                <th>Slot 3</th>
+                <th>Break</th>
+                <th>Slot 4</th>
+                <th>Slot 5</th>
+            </tr>
 
-                <table class="table table-bordered table-hover">
+            <tr>
+                <td>Monday</td>
+                <td>Cryptography</td>
+                <td>Web</td>
+                <td>Mentor Meet</td>
+                <td class="break">Break</td>
+                <td>Free Class</td>
+                <td>Free Class</td>
+            </tr>
 
-                    <thead>
-                        <tr>
-                            <th>Time</th>
-                            <th>Sunday</th>
-                            <th>Monday</th>
-                            <th>Tuesday</th>
-                            <th>Wednesday</th>
-                            <th>Thursday</th>
-                            <th>Friday</th>
-                            <th>Saturday</th>
-                        </tr>
-                    </thead>
+            <tr>
+                <td>Tuesday</td>
+                <td>Cryptography</td>
+                <td>Web</td>
+                <td>Mentor Meet</td>
+                <td class="break">Break</td>
+                <td>Web</td>
+                <td>C Programming</td>
+            </tr>
 
-                    <tbody>
+            <tr>
+                <td>Wednesday</td>
+                <td>Cryptography</td>
+                <td>C Programming</td>
+                <td>Mentor Meet</td>
+                <td class="break">Break</td>
+                <td>Free Class</td>
+                <td>Free Class</td>
+            </tr>
 
-                        <tr>
-                            <td class="day">8 AM - 9 AM</td>
-                            <td>-</td>
-                            <td class="crypto" rowspan="2">
-                                Cryptography
-                            </td>
-                            <td class="crypto" rowspan="2">
-                                Cryptography
-                            </td>
-                            <td class="crypto" rowspan="2">
-                                Cryptography
-                            </td>
-                            <td>-</td>
-                            <td class="crypto" rowspan="2">
-                                Cryptography
-                            </td>
-                            <td class="web" rowspan="2">
-                                Fundamentals of Web Application
-                            </td>
-                        </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>Free Class</td>
+                <td>C Programming</td>
+                <td>Mentor Meet</td>
+                <td class="break">Break</td>
+                <td>Reasoning Ability</td>
+                <td>Free Class</td>
+            </tr>
 
-                        <tr>
-                            <td class="day">9 AM - 10 AM</td>
-                            <td>-</td>
-                            <td>-</td>
-                        </tr>
+            <tr>
+                <td>Friday</td>
+                <td>Cryptography</td>
+                <td>Free Class</td>
+                <td>Mentor Meet</td>
+                <td class="break">Break</td>
+                <td>Free Class</td>
+                <td>Free Class</td>
+            </tr>
 
-                        <tr>
-                            <td class="day">10 AM - 11 AM</td>
-                            <td>-</td>
-                            <td class="web" rowspan="2">
-                                Fundamentals of Web Application
-                            </td>
-                            <td class="web" rowspan="2">
-                                Fundamentals of Web Application
-                            </td>
-                            <td class="cprogram" rowspan="2">
-                                Fundamentals of C Programming
-                            </td>
-                            <td class="cprogram" rowspan="2">
-                                Fundamentals of C Programming
-                            </td>
-                            <td>-</td>
-                            <td class="cprogram" rowspan="2">
-                                Fundamentals of C Programming
-                            </td>
-                        </tr>
+        </table>
 
-                        <tr>
-                            <td class="day">11 AM - 12 PM</td>
-                            <td>-</td>
-                            <td>-</td>
-                        </tr>
-
-                        <tr>
-                            <td class="day">12 PM - 1 PM</td>
-                            <td colspan="7" class="lunch">
-                                BREAK
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="day">1 PM - 2 PM</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td class="web" rowspan="2">
-                                Fundamentals of Web Application
-                            </td>
-                            <td>-</td>
-                            <td class="reasoning" rowspan="2">
-                                Reasoning Ability
-                            </td>
-                            <td>-</td>
-                            <td class="reasoning" rowspan="2">
-                                Reasoning Ability
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td class="day">2 PM - 3 PM</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                            <td>-</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </div>
     </div>
-
-</div>
-
-<footer>
-    Designed by Narenth v
-</footer>
 
 </body>
 </html>
@@ -257,8 +216,8 @@ Publish the website in the LocalHost.
 
 
 ## OUTPUT:
-![alt text](ss.png)
 
+![Uploading Screenshot 2026-12-07 230710.png…]()
 
 ## RESULT:
 A responsive and visually appealing CAMU Schedule web page using Bootstrap is designed successfully.
